@@ -20,35 +20,22 @@ jobs:
           distribution: temurin
           java-version: '17'
 
-      - name: Set up Gradle 8.9
+      - name: Set up Gradle
         uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '8.9'
 
       - name: Unpack project
         run: |
-          unzip -o Hearthstone_AI_Companion_Android_Project.zip
-          
-      - name: Fix Java and Kotlin versions
-        run: |
-          python3 - <<'PY'
-          from pathlib import Path
-          p = Path("app/build.gradle.kts")
-          s = p.read_text()
-          s = s.replace(
-              "    defaultConfig {",
-              """    compileOptions {
-                  sourceCompatibility = JavaVersion.VERSION_17
-                  targetCompatibility = JavaVersion.VERSION_17
-              }
-              kotlinOptions {
-                  jvmTarget = "17"
-              }
+          unzip -o Hearthstone_AI_Companion_Project_v05_FIXED.zip
 
-              defaultConfig {"""
-          )
-          p.write_text(s)
-          PY
+      - name: Download OCR language models
+        run: |
+          mkdir -p app/src/main/assets/tessdata
+          curl -fL --retry 3 https://raw.githubusercontent.com/tesseract-ocr/tessdata_fast/main/rus.traineddata -o app/src/main/assets/tessdata/rus.traineddata
+          curl -fL --retry 3 https://raw.githubusercontent.com/tesseract-ocr/tessdata_fast/main/eng.traineddata -o app/src/main/assets/tessdata/eng.traineddata
+          test -s app/src/main/assets/tessdata/rus.traineddata
+          test -s app/src/main/assets/tessdata/eng.traineddata
 
       - name: Build APK
         run: gradle assembleDebug
@@ -56,5 +43,5 @@ jobs:
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
-          name: Hearthstone-AI-Companion
+          name: Hearthstone-AI-Companion-v05
           path: app/build/outputs/apk/debug/app-debug.apk
