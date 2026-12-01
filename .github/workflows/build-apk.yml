@@ -26,8 +26,7 @@ jobs:
           gradle-version: '8.9'
 
       - name: Unpack project
-        run: |
-          unzip -o Hearthstone_AI_Companion_Project_v05_FIXED.zip
+        run: unzip -o Hearthstone_AI_Companion_Project_v06.zip
 
       - name: Download OCR language models
         run: |
@@ -43,5 +42,5 @@ jobs:
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
-          name: Hearthstone-AI-Companion-v05
+          name: Hearthstone-AI-Companion-v06
           path: app/build/outputs/apk/debug/app-debug.apk
