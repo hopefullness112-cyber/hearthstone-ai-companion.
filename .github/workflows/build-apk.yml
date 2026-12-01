@@ -26,7 +26,7 @@ jobs:
           gradle-version: '8.9'
 
       - name: Unpack project
-        run: unzip -o HS_AI_Companion_v07_RU.zip.
+        run: unzip -o HS_AI_Companion_v07_RU.zip
 
       - name: Download OCR language models
         run: |
